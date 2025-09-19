@@ -1,0 +1,10 @@
+flowchart LR
+  manager[Hotel Manager]
+  api[Flask API]
+  db[(MySQL)]
+
+  manager -- Login/Reports/Search --> api
+  api -- CRUD --> db
+  manager -- View Results --> api
+
+

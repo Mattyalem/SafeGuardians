@@ -1,0 +1,15 @@
+flowchart TD
+  A[Login Request] --> B[Auth Controller]
+  B --> C[(Users Table)]
+  D[Create Report] --> E[Reports Controller]
+  E --> F[(GuestReports Table)]
+  G[Search Reports] --> H[Reports Controller]
+  H --> F
+  I[Manage Subscription] --> J[Subscriptions Controller]
+  J --> K[(Subscriptions Table)]
+  subgraph Audit
+    L[Action] --> M[Audit Logger]
+    M --> N[(AuditLogs Table)]
+  end
+
+

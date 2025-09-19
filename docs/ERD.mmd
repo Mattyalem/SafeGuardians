@@ -1,0 +1,40 @@
+erDiagram
+  USERS ||--o{ GUEST_REPORTS : reports
+  USERS ||--o{ SUBSCRIPTIONS : subscriptions
+
+  USERS {
+    INT id PK
+    VARCHAR name
+    VARCHAR email
+    VARCHAR password_hash
+    ENUM role
+    DATETIME created_at
+  }
+
+  GUEST_REPORTS {
+    INT id PK
+    VARCHAR guest_name
+    ENUM incident_type
+    TEXT description
+    VARCHAR evidence_file
+    INT reported_by FK
+    DATETIME date_reported
+  }
+
+  SUBSCRIPTIONS {
+    INT id PK
+    INT user_id FK
+    ENUM level
+    DATE start_date
+    DATE end_date
+  }
+
+  AUDIT_LOGS {
+    INT id PK
+    INT user_id
+    VARCHAR action
+    TEXT detail
+    DATETIME created_at
+  }
+
+
